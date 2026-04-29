@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tài Chính Quảng Trị - Vay Nhanh, Giải Ngân 24H</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="script.js"></script>
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='16' fill='%2316A34A'/><text x='16' y='21' text-anchor='middle' fill='white' font-size='12' font-weight='700'>TC</text></svg>">
+</head>
+
+<body>
+  <header id="topbar">
+    <div class="topbar-inner">
+      <div class="logo">
+        <span class="logo-green">Tài Chính</span>
+        <span class="logo-orange"> Quảng Trị</span>
+      </div>
+      <nav class="nav-tabs" id="nav-tabs">
+        <button class="tab-btn active" data-page="home">Trang Chủ</button>
+        <button class="tab-btn" data-page="loan">Vay Tiêu Dùng</button>
+        <button class="tab-btn" data-page="bank">Thẻ Ngân Hàng</button>
+        <button class="tab-btn" data-page="contact">Liên Hệ</button>
+      </nav>
+      <div class="topbar-right">
+        <button class="btn-cta liquid-glass" onclick="openModal()">Đăng Ký Ngay</button>
+        <button class="hamburger" id="hamburger" onclick="toggleMobileMenu()">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobile-menu">
+      <button class="tab-btn active" data-page="home">Trang Chủ</button>
+      <button class="tab-btn" data-page="loan">Vay Tiêu Dùng</button>
+      <button class="tab-btn" data-page="bank">Thẻ Ngân Hàng</button>
+      <button class="tab-btn" data-page="contact">Liên Hệ</button>
+    </div>
+  </header>
+
+  <div id="modal-overlay" class="modal-overlay" onclick="closeModalOnBackdrop(event)">
+    <div class="modal-card animate-fade-rise">
+      <div class="modal-header">
+        <h3>Đăng Ký Tư Vấn Miễn Phí</h3>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </div>
+      <form id="modal-form">
+        <div class="form-group">
+          <label>Họ và Tên *</label>
+          <input type="text" id="mf-name" placeholder="Nguyễn Văn A" required />
+        </div>
+        <div class="form-group">
+          <label>Số Điện Thoại *</label>
+          <input type="tel" id="mf-phone" placeholder="0912 345 678" required />
+        </div>
+        <div class="form-group">
+          <label>Sản Phẩm</label>
+          <select id="mf-product">
+            <option value="">-- Chọn sản phẩm --</option>
+            <option>Vay Tiêu Dùng - FE Credit</option>
+            <option>Vay Tiêu Dùng - SHB Finance</option>
+            <option>Vay Tiêu Dùng - TNEX Finance</option>
+            <option>Vay Tiêu Dùng - VIB Finance</option>
+            <option>Vay Tiêu Dùng - F88 Finance</option>
+            <option>Vay Tiêu Dùng - SAWAD</option>
+            <option>Vay Tiêu Dùng - Lotte Finance</option>
+            <option>Tài Khoản - MB Bank</option>
+            <option>Tài Khoản - VP Bank</option>
+            <option>Tài Khoản - UOB Bank</option>
+            <option>Chưa biết, cần tư vấn</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Nhu Cầu (triệu)</label>
+          <input type="number" id="mf-amount" placeholder="VD: 50" min="1" max="300" />
+        </div>
+        <div class="form-group">
+          <label>Ghi Chú</label>
+          <textarea id="mf-notes" rows="3" placeholder="Mô tả nhu cầu của bạn..."></textarea>
+        </div>
+        <button type="submit" class="btn-submit">Gửi Đăng Ký →</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="zalo-qr-modal" class="modal-overlay" onclick="closeZaloQROnBackdrop(event)">
+    <div class="modal-card qr-modal-card animate-fade-rise">
+      <div class="modal-header">
+        <h3>Quét mã QR Zalo</h3>
+        <button class="modal-close" onclick="closeZaloQR()">✕</button>
+      </div>
+      <div class="qr-content">
+        <img src="anh.png" alt="Avatar" class="qr-avatar" />
+        <h4>Hoàng Thị Mai Anh - Quảng Trị</h4>
+        <p class="qr-label">Liên hệ Zalo</p>
+        <img src="qrzalom.png" alt="Zalo QR Code" class="qr-image" />
+        <p class="qr-instruction">Mở Zalo bấm nút quét QR '📷' để quét kết bạn</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <main>
+    <div id="page-home" class="page active">
+      <section class="hero">
+        <div class="hero-content">
+          <div class="hero-left animate-fade-rise">
+            <span class="hero-badge">🏆 Hơn 10 tổ chức tài chính uy tín</span>
+            <h1 class="hero-title">
+              Vay Nhanh —<br />
+              Giải Ngân <em class="text-green">Trong 24H</em><br />
+              <span class="text-orange">Không Thế Chấp</span>
+            </h1>
+            <p class="hero-sub animate-fade-rise-delay">
+              Kết nối bạn với hơn 10 tổ chức tài chính uy tín. Tư vấn miễn phí,
+              so sánh nhiều sản phẩm cùng lúc, hỗ trợ giải ngân trong 24 giờ.
+            </p>
+            <div class="hero-btns animate-fade-rise-delay-2">
+              <button class="btn-primary" onclick="openModal()">Đăng Ký Ngay →</button>
+              <button class="btn-secondary" onclick="switchPage('loan')">Xem Sản Phẩm</button>
+            </div>
+          </div>
+          <div class="hero-right animate-fade-rise-delay-3">
+            <img src="hero_placeholder.png" alt="Hero illustration" width="480" height="480" />
+          </div>
+        </div>
+      </section>
+
+      <section class="kpi-section" id="kpi-section">
+        <div class="kpi-grid">
+          <div class="kpi-card" data-count="10" data-suffix="+">
+            <div class="kpi-icon">🏦</div>
+            <div class="kpi-number text-green" id="kpi-0">0+</div>
+            <div class="kpi-label">Tổ Chức Tài Chính</div>
+          </div>
+          <div class="kpi-card" data-count="300" data-suffix="tr">
+            <div class="kpi-icon">💰</div>
+            <div class="kpi-number text-orange" id="kpi-1">0tr</div>
+            <div class="kpi-label">Hạn Mức Tối Đa</div>
+          </div>
+          <div class="kpi-card" data-count="24" data-suffix="h">
+            <div class="kpi-icon">⚡</div>
+            <div class="kpi-number text-green" id="kpi-2">0h</div>
+            <div class="kpi-label">Giải Ngân Nhanh Nhất</div>
+          </div>
+          <div class="kpi-card" data-count="34" data-suffix="">
+            <div class="kpi-icon">🗺️</div>
+            <div class="kpi-number text-orange" id="kpi-3">0</div>
+            <div class="kpi-label">Tỉnh Thành Phố</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="partners-section">
+        <h2 class="section-title">Đối Tác Tài Chính Uy Tín</h2>
+        <div class="partners-marquee">
+          <div class="marquee-content">
+            <div class="partner-card"><img src="fe.png" alt="FE Credit" class="partner-img"/></div>
+            <div class="partner-card"><img src="shb.png" alt="SHB Finance" class="partner-img"/></div>
+            <div class="partner-card"><img src="mira.png" alt="Mirae Asset" class="partner-img"/></div>
+            <div class="partner-card"><img src="tnex.png" alt="TNEX" class="partner-img"/></div>
+            <div class="partner-card"><img src="vib.png" alt="VIB Finance" class="partner-img"/></div>
+            <div class="partner-card"><img src="lotte.png" alt="Lotte Finance" class="partner-img"/></div>
+            <div class="partner-card"><img src="mb.png" alt="MB Bank" class="partner-img"/></div>
+            <div class="partner-card"><img src="PVcombank.png" alt="PVcomBank" class="partner-img"/></div>
+            <div class="partner-card partner-vpbank"><img src="VPBank.png" alt="VP Bank" class="partner-img partner-img-vpbank"/></div>
+            <div class="partner-card"><img src="UOB.png" alt="UOB Bank" class="partner-img"/></div>
+            <!-- duplicate for seamless scroll -->
+            <div class="partner-card"><img src="fe.png" alt="FE Credit" class="partner-img"/></div>
+            <div class="partner-card"><img src="shb.png" alt="SHB Finance" class="partner-img"/></div>
+            <div class="partner-card"><img src="mira.png" alt="Mirae Asset" class="partner-img"/></div>
+            <div class="partner-card"><img src="tnex.png" alt="TNEX" class="partner-img"/></div>
+            <div class="partner-card"><img src="vib.png" alt="VIB Finance" class="partner-img"/></div>
+            <div class="partner-card"><img src="lotte.png" alt="Lotte Finance" class="partner-img"/></div>
+            <div class="partner-card"><img src="mb.png" alt="MB Bank" class="partner-img"/></div>
+            <div class="partner-card"><img src="PVcombank.png" alt="PVcomBank" class="partner-img"/></div>
+            <div class="partner-card partner-vpbank"><img src="VPBank.png" alt="VP Bank" class="partner-img partner-img-vpbank"/></div>
+            <div class="partner-card"><img src="UOB.png" alt="UOB Bank" class="partner-img"/></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="featured-section">
+        <h2 class="section-title">Sản Phẩm Nổi Bật</h2>
+        <p class="section-sub">Được nhiều khách hàng tin chọn</p>
+        <div class="featured-grid" id="featured-grid"></div>
+      </section>
+
+      <section class="why-section">
+        <h2 class="section-title">Tại Sao Chọn Tài Chính Quảng Trị?</h2>
+        <p class="section-sub">Chúng tôi không chỉ tư vấn — chúng tôi đồng hành cùng bạn</p>
+        <div class="why-grid">
+          <div class="why-card">
+            <div class="why-icon">🆓</div>
+            <h3>Tư Vấn Hoàn Toàn Miễn Phí</h3>
+            <p>Không mất bất kỳ chi phí nào. Đội ngũ chuyên gia hỗ trợ bạn từ A-Z.</p>
+          </div>
+          <div class="why-card">
+            <div class="why-icon">🔍</div>
+            <h3>So Sánh Nhiều Sản Phẩm</h3>
+            <p>Xem và so sánh hơn 10 sản phẩm vay cùng lúc để chọn gói phù hợp nhất.</p>
+          </div>
+          <div class="why-card">
+            <div class="why-icon">⚡</div>
+            <h3>Giải Ngân Trong 24H</h3>
+            <p>Quy trình nhanh gọn, hỗ trợ giải ngân trong vòng 24 giờ kể từ khi duyệt.</p>
+          </div>
+          <div class="why-card">
+            <div class="why-icon">🔒</div>
+            <h3>Bảo Mật Thông Tin</h3>
+            <p>Thông tin cá nhân được mã hóa và bảo mật tuyệt đối, không chia sẻ bên thứ 3.</p>
+          </div>
+          <div class="why-card">
+            <div class="why-icon">🏆</div>
+            <h3>Đối Tác Chính Thức</h3>
+            <p>Là đại lý chính thức của 10+ tổ chức tài chính hàng đầu Việt Nam.</p>
+          </div>
+          <div class="why-card">
+            <div class="why-icon">📱</div>
+            <h3>Hỗ Trợ 24/7</h3>
+            <p>Đội ngũ tư vấn sẵn sàng hỗ trợ qua điện thoại, Zalo, Facebook mọi lúc.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div id="page-loan" class="page">
+      <div class="page-header">
+        <h1>Sản Phẩm Vay Tiêu Dùng</h1>
+        <p>7 sản phẩm từ các tổ chức tài chính uy tín tại Việt Nam</p>
+        <div class="filter-pills">
+          <button class="pill active" data-filter="all">Tất Cả</button>
+          <button class="pill" data-filter="high">Hạn Mức Cao</button>
+          <button class="pill" data-filter="fast">Duyệt Nhanh</button>
+          <button class="pill" data-filter="bad-debt">Chấp Nợ Xấu</button>
+        </div>
+      </div>
+      <div class="loan-grid" id="loan-grid"></div>
+    </div>
+
+    <div id="page-bank" class="page">
+      <div class="page-header">
+        <h1>Mở Tài Khoản Ngân Hàng</h1>
+        <p>Miễn phí, nhanh chóng, nhận thưởng hấp dẫn</p>
+      </div>
+      <div class="bank-grid" id="bank-grid"></div>
+    </div>
+
+    <div id="page-contact" class="page">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h2>Liên Hệ Với Chúng Tôi</h2>
+          <p class="section-sub">Tư vấn miễn phí — Hỗ trợ 24/7</p>
+          <div class="advisor-card">
+            <div class="advisor-avatar">TA</div>
+            <div>
+              <div class="advisor-name">Hoàng Đức Tú Anh</div>
+              <div class="advisor-role">Chuyên Viên Tư Vấn Tài Chính</div>
+            </div>
+          </div>
+          <p class="advisor-bio">
+            Với nền tảng vững chắc về Công nghệ Tài chính (Fintech) cùng sự tận tâm trong công việc, em cam kết mang đến những giải pháp vay phù hợp và minh bạch nhất cho anh/chị.
+          </p>
+          <div class="contact-links">
+            <a href="tel:09xxxxxxx" class="contact-link">📱 09xx xxx xxx</a>
+            <a href="https://facebook.com/" target="_blank" class="contact-link">📘 facebook.com/taichinhquangtri</a>
+            <a href="#" class="contact-link">💬 zalo.me/09xxxxxxx</a>
+            <a href="#" class="contact-link">🎵 @taichinhquangtri</a>
+          </div>
+          <div class="social-btns">
+            <a href="#" class="social-btn" style="background:#1877F2">f</a>
+            <a href="#" onclick="openZaloQR(event)" class="social-btn" style="background:#0068FF">Z</a>
+            <a href="#" class="social-btn" style="background:#010101">♪</a>
+            <a href="tel:09xxxxxxx" class="social-btn" style="background:#16A34A">📞</a>
+          </div>
+        </div>
+        <div class="contact-form-card">
+          <h3>Đăng Ký Tư Vấn Miễn Phí</h3>
+          <form id="contact-form">
+            <div class="form-group">
+              <label>Họ và Tên *</label>
+              <input type="text" id="cf-name" placeholder="Nguyễn Văn A" required />
+            </div>
+            <div class="form-group">
+              <label>Số Điện Thoại *</label>
+              <input type="tel" id="cf-phone" placeholder="0912 345 678" required />
+            </div>
+            <div class="form-group">
+              <label>Sản Phẩm</label>
+              <select id="cf-product">
+                <option value="">-- Chọn sản phẩm --</option>
+                <option>Vay Tiêu Dùng - FE Credit</option>
+                <option>Vay Tiêu Dùng - SHB Finance</option>
+                <option>Vay Tiêu Dùng - TNEX Finance</option>
+                <option>Vay Tiêu Dùng - VIB Finance</option>
+                <option>Vay Tiêu Dùng - F88 Finance</option>
+                <option>Vay Tiêu Dùng - SAWAD</option>
+                <option>Vay Tiêu Dùng - Lotte Finance</option>
+                <option>Tài Khoản - MB Bank</option>
+                <option>Tài Khoản - VP Bank</option>
+                <option>Tài Khoản - UOB Bank</option>
+                <option>Chưa biết, cần tư vấn</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Nhu Cầu (triệu)</label>
+              <input type="number" id="cf-amount" placeholder="VD: 50" min="1" max="300" />
+            </div>
+            <div class="form-group">
+              <label>Ghi Chú</label>
+              <textarea id="cf-notes" rows="3"
+                placeholder="Mô tả thêm tình trạng tín dụng, thu nhập, nhu cầu..."></textarea>
+            </div>
+            <button type="submit" class="btn-submit">Gửi Đăng Ký →</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <footer id="site-footer">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h4>Tài Chính Quảng Trị</h4>
+          <p>Đơn vị tư vấn tài chính uy tín, kết nối bạn với 10+ tổ chức tài chính hàng đầu Việt Nam.</p>
+        </div>
+        <div class="footer-section">
+          <h4>Liên Hệ</h4>
+          <p>📍 Địa chỉ: 123 Đường ABC, Thành phố XYZ</p>
+          <p>📞 Hotline: 0900 123 456</p>
+          <p>📧 Email: contact@taichinhquangtri.vn</p>
+        </div>
+        <div class="footer-section">
+          <h4>Dịch Vụ</h4>
+          <ul style="list-style: none; padding: 0;">
+            <li><a href="#">Vay Tiêu Dùng</a></li>
+            <li><a href="#">Mở Tài Khoản Ngân Hàng</a></li>
+            <li><a href="#">Thẻ Tín Dụng</a></li>
+            <li><a href="#">Liên Hệ Tư Vấn</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Hỗ Trợ</h4>
+          <ul style="list-style: none; padding: 0;">
+            <li><a href="#">Câu Hỏi Thường Gặp</a></li>
+            <li><a href="#">Điều Khoản & Điều Kiện</a></li>
+            <li><a href="#">Chính Sách Bảo Mật</a></li>
+            <li><a href="#">Giải Quyết Khiếu Nại</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 Mai Anh - Tài Chính Quảng Trị.</p>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Zalo Floating Bubble -->
+  <div class="zalo-bubble" onclick="openZaloQR()" title="Liên hệ Zalo">
+    <img src="lgzalo.png" alt="Zalo" class="zalo-icon" />
+  </div>
+
+</body>
+
+</html>
